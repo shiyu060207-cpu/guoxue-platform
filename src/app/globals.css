@@ -1,0 +1,119 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-ink-50: #f7f6f3;
+  --color-ink-100: #e8e5df;
+  --color-ink-200: #d1ccc3;
+  --color-ink-300: #b3ab9e;
+  --color-ink-400: #958c7d;
+  --color-ink-500: #7a7163;
+  --color-ink-600: #635b50;
+  --color-ink-700: #4d463d;
+  --color-ink-800: #36312b;
+  --color-ink-900: #1c1917;
+
+  --color-vermillion-50: #fef2f0;
+  --color-vermillion-100: #fde0db;
+  --color-vermillion-200: #fcc1b7;
+  --color-vermillion-300: #fa9a89;
+  --color-vermillion-400: #f7735c;
+  --color-vermillion-500: #e74a2e;
+  --color-vermillion-600: #c73a22;
+  --color-vermillion-700: #a42e1b;
+  --color-vermillion-800: #872618;
+  --color-vermillion-900: #6e1f14;
+
+  --color-parchment-50: #faf8f5;
+  --color-parchment-100: #f5f1eb;
+  --color-parchment-200: #ebe3d7;
+  --color-parchment-300: #ddd1be;
+  --color-parchment-400: #cdbda3;
+  --color-parchment-500: #bfab8d;
+  --color-parchment-600: #b09878;
+  --color-parchment-700: #9c8464;
+  --color-parchment-800: #826d53;
+  --color-parchment-900: #6c5a45;
+
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  --font-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@layer base {
+  * { scrollbar-width: thin; scrollbar-color: #d1ccc3 transparent; }
+  *::-webkit-scrollbar { width: 6px; height: 6px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background-color: #d1ccc3; border-radius: 3px; }
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  ::selection { background-color: #fcc1b7; color: #1c1917; }
+}
+
+@layer utilities {
+  .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .text-balance { text-wrap: balance; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes ink-spread {
+  0% { opacity: 0; filter: blur(8px); }
+  100% { opacity: 1; filter: blur(0); }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-ink-spread { animation: ink-spread 0.6s ease-out forwards; }
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px -8px rgba(28, 25, 23, 0.1), 0 4px 12px -2px rgba(28, 25, 23, 0.06);
+}
+
+.smooth-transition { transition: all 0.2s ease; }
+
+.reading-content p { margin-bottom: 1.2em; line-height: 2; text-indent: 2em; }
+.reading-content .translation { line-height: 1.8; color: #6b7280; }
+
+.chat-scroll::-webkit-scrollbar { width: 4px; }
+.chat-scroll::-webkit-scrollbar-thumb { background-color: #d1ccc3; border-radius: 2px; }
+
+.ink-divider { height: 1px; background: linear-gradient(to right, transparent, var(--color-ink-200), transparent); }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.5s ease-out forwards; }
+.animate-fade-up-delay-1 { animation: fade-up 0.5s ease-out 0.1s forwards; opacity: 0; }
+.animate-fade-up-delay-2 { animation: fade-up 0.5s ease-out 0.2s forwards; opacity: 0; }
+.animate-fade-up-delay-3 { animation: fade-up 0.5s ease-out 0.3s forwards; opacity: 0; }
+.animate-fade-up-delay-4 { animation: fade-up 0.5s ease-out 0.4s forwards; opacity: 0; }
+.animate-fade-up-delay-5 { animation: fade-up 0.5s ease-out 0.5s forwards; opacity: 0; }
+
+@keyframes pulse-dot { 0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+.thinking-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+.thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+.thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes slide-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.message-enter { animation: slide-up 0.3s ease-out; }
+
+.ink-splash { position: relative; }
+.ink-splash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 40%, rgba(120, 53, 15, 0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Hide Next.js dev tools button */
+button#next-logo,
+div:has(> #next-logo),
+div[data-next-dev-tools],
+[next-dev-tools] {
+  display: none !important;
+}
